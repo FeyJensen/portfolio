@@ -5,8 +5,5 @@
       "destination": "/blog/small-business-website-redesign/",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

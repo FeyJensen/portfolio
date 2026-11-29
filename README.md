@@ -113,3 +113,8 @@ npm run build
 ## Deployment
 
 This project is ready to deploy on Vercel. For a live full-stack version, use a managed Postgres provider such as Neon and set the environment variables in Vercel.
+
+The production build prerenders each route in `pageRoutes`. Vercel serves those
+pages directly and uses `public/404.html` for missing non-API paths; do not add
+a catch-all rewrite to the homepage, since it would turn missing pages into
+200 responses.

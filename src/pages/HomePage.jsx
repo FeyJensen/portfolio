@@ -148,7 +148,7 @@ export default function HomePage({ onNavigate }) {
           <div className="hero-card">
             <div className="hero-copy">
               <span className="eyebrow">Design-led. Built to perform.</span>
-              <h1>Thoughtful websites for brands with something to say.</h1>
+              <h1>Thoughtful web design and development for small businesses.</h1>
               <p>
                 I combine expressive design with dependable development to build
                 websites that feel unmistakably yours and make the next step easy

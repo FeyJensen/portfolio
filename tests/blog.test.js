@@ -15,6 +15,7 @@ test('registered blog posts appear in the index and render at their routes', asy
     const render = (path) => renderToStaticMarkup(React.createElement(App, { initialPath: path }));
 
     const home = render('/');
+    assert.match(home, /Thoughtful web design and development for small businesses\./);
     assert.match(home, /Websites Starting at \$350\./);
     assert.match(home, /href="\/pricing\/"/);
     assert.match(home, /href="https:\/\/www\.linkedin\.com\/in\/fey-jensen-7bb826120\/"/);
