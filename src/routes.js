@@ -65,11 +65,22 @@ const yearEndWebsiteAuditTags = [
   'Small Business SEO',
   'Website Audits',
 ];
+const websiteNotShowingOnGoogleDescription =
+  "Is your website not showing up on Google? Learn how to check indexing, fix common SEO issues, submit your sitemap, and improve your small business website's visibility.";
+const websiteNotShowingOnGoogleKeywords = [
+  'Website not showing up on Google',
+  'Google indexing',
+  'small business SEO',
+  'website search visibility',
+  'how to get your website on Google',
+  'website optimization',
+];
 
 export const pageRoutes = {
   home: '/',
   pricing: '/pricing/',
   blog: '/blog/',
+  'blog-post-website-not-showing-on-google': '/blog/website-not-showing-up-on-google/',
   'blog-post-small-business-about-page': '/blog/small-business-about-page/',
   'blog-post-small-business-homepage': '/blog/small-business-homepage-attract-more-clients/',
   'blog-post-website-redesign': '/blog/small-business-website-redesign/',
@@ -98,6 +109,40 @@ export const pageMeta = {
     description:
       'Practical articles on web design, website performance, SEO and building an online presence that supports small business growth.',
     socialImage: blogSocialImage,
+  },
+  'blog-post-website-not-showing-on-google': {
+    title: "Why Your Website Isn't Showing Up on Google (And How to Fix It)",
+    description: websiteNotShowingOnGoogleDescription,
+    socialImage: {
+      url: `${SITE_URL}/assets/photos/website-not-showing-up-on-google.jpg`,
+      width: 1152,
+      height: 768,
+      alt: 'A bright workspace with a desk lamp, headphones, and plants',
+    },
+    category: 'Website SEO',
+    tags: websiteNotShowingOnGoogleKeywords,
+    focusKeyword: websiteNotShowingOnGoogleKeywords[0],
+    articleSchema: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: "Why Your Website Isn't Showing Up on Google",
+      description: websiteNotShowingOnGoogleDescription,
+      articleSection: 'Website SEO',
+      keywords: websiteNotShowingOnGoogleKeywords,
+      datePublished: '2026-11-29',
+      dateModified: '2026-11-29',
+      author: {
+        '@type': 'Person',
+        name: 'Fey Jensen',
+        url: `${SITE_URL}/`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Fey Jensen Web Dev',
+        url: `${SITE_URL}/`,
+      },
+      mainEntityOfPage: `${SITE_URL}/blog/website-not-showing-up-on-google/`,
+    },
   },
   'blog-post-small-business-about-page': {
     title: 'What Makes a Good About Page for a Small Business?',

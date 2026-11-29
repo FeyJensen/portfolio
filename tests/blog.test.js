@@ -23,14 +23,16 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.match(home, /Helpful Ideas for Your Website/);
     assert.match(home, /Explore all articles/);
     assert.ok(
+      home.indexOf('Why Your Website Isn&#x27;t Showing Up on Google') >= 0 &&
+        home.indexOf('Why Your Website Isn&#x27;t Showing Up on Google') <
+        home.indexOf('What Makes a Good About Page for a Small Business?'),
+    );
+    assert.match(home, /href="\/blog\/website-not-showing-up-on-google\/"/);
+    assert.ok(
       home.indexOf('What Makes a Good About Page for a Small Business?') <
         home.indexOf('The Ultimate Year-End Website Audit Checklist'),
     );
     assert.match(home, /href="\/blog\/small-business-about-page\/"/);
-    assert.ok(
-      home.indexOf('The Ultimate Year-End Website Audit Checklist') <
-        home.indexOf('5 Things Every Small Business Homepage Needs to Attract More Clients'),
-    );
     assert.match(home, /href="\/blog\/year-end-website-audit-checklist\/"/);
 
     const pricingPage = render('/pricing/');
@@ -45,11 +47,13 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.equal(pageMeta.pricing.title, 'Website Design Pricing for Small Businesses | Fey Jensen');
 
     const existingIndex = render('/blog/');
+    const googleIndex = existingIndex.indexOf('Why Your Website Isn&#x27;t Showing Up on Google');
     const aboutPageIndex = existingIndex.indexOf('What Makes a Good About Page for a Small Business?');
     const newestAuditIndex = existingIndex.indexOf('The Ultimate Year-End Website Audit Checklist');
     const homepageIndex = existingIndex.indexOf('5 Things Every Small Business Homepage Needs to Attract More Clients');
     const updatesIndex = existingIndex.indexOf('5 Website Updates Every Small Business Should Make Before 2027');
     const redesignIndex = existingIndex.indexOf('7 Signs Your Small Business Needs a Website Redesign Before 2027');
+    assert.ok(googleIndex >= 0 && googleIndex < aboutPageIndex);
     assert.ok(aboutPageIndex >= 0 && aboutPageIndex < newestAuditIndex);
     assert.ok(newestAuditIndex < homepageIndex);
     assert.ok(homepageIndex < updatesIndex);
@@ -69,11 +73,25 @@ test('registered blog posts appear in the index and render at their routes', asy
     }
 
     assert.match(existingIndex, /href="\/blog\/small-business-about-page\/"/);
+    const googlePost = render('/blog/website-not-showing-up-on-google/');
+    assert.match(googlePost, /November 29, 2026/);
+    assert.match(googlePost, /Your Website Hasn&#x27;t Been Indexed Yet/);
+    assert.match(googlePost, /You&#x27;re Targeting the Wrong Keywords/);
+    assert.match(googlePost, /href="https:\/\/support\.google\.com\/webmasters\/answer\/9012289\/"/);
+    assert.match(googlePost, /href="\/blog\/year-end-website-audit-checklist\/"/);
+    assert.match(googlePost, /href="\/blog\/"/);
+    assert.match(googlePost, /href="\/#contact">Get in touch<\/a>/);
+    assert.match(googlePost, /Let&#x27;s create a website that tells your story and helps your\s+business build trust\./);
+    assert.match(googlePost, /class="primary-btn" href="\/#contact">Book a free website consultation<\/a>/);
+    assert.match(googlePost, /website-not-showing-up-on-google\.jpg/);
+    assert.equal(pageMeta['blog-post-website-not-showing-on-google'].category, 'Website SEO');
+    assert.equal(pageMeta['blog-post-website-not-showing-on-google'].focusKeyword, 'Website not showing up on Google');
+    assert.equal(pageMeta['blog-post-website-not-showing-on-google'].articleSchema.mainEntityOfPage, 'https://www.feyjensen.com/blog/website-not-showing-up-on-google/');
     const aboutPagePost = render('/blog/small-business-about-page/');
     assert.match(aboutPagePost, /What Makes a Good About Page for a Small Business\?/);
     assert.match(aboutPagePost, /November 28, 2026/);
-    assert.match(aboutPagePost, /WHAT YOU HAVE TO OFFER/);
-    assert.match(aboutPagePost, /CLEAR CALL TO ACTION/);
+    assert.match(aboutPagePost, /What You Have to Offer/);
+    assert.match(aboutPagePost, /Clear Call to Action/);
     assert.match(aboutPagePost, /href="\/blog\/small-business-homepage-attract-more-clients\/"/);
     assert.match(aboutPagePost, /href="https:\/\/www\.nngroup\.com\/articles\/about-us-information-on-websites\/"/);
     assert.match(aboutPagePost, /href="https:\/\/digital\.gov\/guides\/plain-language\/principles"/);
@@ -98,7 +116,7 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.match(existingIndex, /href="\/blog\/small-business-website-redesign\/"/);
     const existingPost = render('/blog/small-business-website-redesign/');
     assert.match(existingPost, /November 20, 2026/);
-    assert.match(existingPost, /7\. Your website isn’t ready for your 2027 business goals/);
+    assert.match(existingPost, /7\. Your Website Isn’t Ready for Your 2027 Business Goals/);
     assert.match(existingPost, /href="\/#contact"/);
     assert.match(render('/blog/7-signs-your-small-business-needs-a-website-redesign-before-2027/'), /November 20, 2026/);
 

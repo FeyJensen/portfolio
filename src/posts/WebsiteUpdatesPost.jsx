@@ -119,7 +119,7 @@ function WebsiteUpdatesContent({ onNavigate, onContactNavigate }) {
       </section>
 
       <section className="blog-conclusion">
-        <h2>Ready to refresh your website?</h2>
+        <h2>Ready to Refresh Your Website?</h2>
         <p>
           Whether you need a few updates or a bigger redesign, I can help you
           create a website that supports your business.

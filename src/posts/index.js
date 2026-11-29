@@ -3,9 +3,11 @@ import { websiteUpdatesPost } from './WebsiteUpdatesPost';
 import { smallBusinessHomepagePost } from './SmallBusinessHomepagePost';
 import { yearEndWebsiteAuditPost } from './YearEndWebsiteAuditPost';
 import { smallBusinessAboutPagePost } from './SmallBusinessAboutPagePost';
+import { websiteNotShowingOnGooglePost } from './WebsiteNotShowingOnGooglePost';
 import { pageMeta } from '../routes';
 
 export const blogPosts = [
+  websiteNotShowingOnGooglePost,
   smallBusinessAboutPagePost,
   smallBusinessHomepagePost,
   websiteUpdatesPost,

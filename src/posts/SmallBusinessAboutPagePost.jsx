@@ -24,7 +24,7 @@ function SmallBusinessAboutPageContent({ onContactNavigate, onNavigate }) {
       </p>
 
       <section>
-        <h2>WHAT YOU HAVE TO OFFER</h2>
+        <h2>What You Have to Offer</h2>
         <p>
           The first thing your About page should show is who you are and what you
           have to offer. This applies to your homepage as well, but your About
@@ -55,7 +55,7 @@ function SmallBusinessAboutPageContent({ onContactNavigate, onNavigate }) {
       </section>
 
       <section>
-        <h2>TELL YOUR STORY</h2>
+        <h2>Tell Your Story</h2>
         <p>
           Your story helps visitors connect with you. If you specialize in
           weddings, talk about your own wedding or weddings of people you&apos;re
@@ -79,7 +79,7 @@ function SmallBusinessAboutPageContent({ onContactNavigate, onNavigate }) {
       </section>
 
       <section>
-        <h2>EXPLAIN WHAT MAKES YOUR BUSINESS DIFFERENT</h2>
+        <h2>Explain What Makes Your Business Different</h2>
         <p>
           What makes you unique? What part of your process makes things easier
           for your clients? Identify it and highlight it on your About page.
@@ -103,7 +103,7 @@ function SmallBusinessAboutPageContent({ onContactNavigate, onNavigate }) {
       </section>
 
       <section>
-        <h2>WRITE FOR YOUR IDEAL CLIENT</h2>
+        <h2>Write for Your Ideal Client</h2>
         <p>
           If you&apos;re a product photographer, write for businesses that sell
           tangible products. You don&apos;t need the fluff of overly creative
@@ -128,7 +128,7 @@ function SmallBusinessAboutPageContent({ onContactNavigate, onNavigate }) {
       </section>
 
       <section>
-        <h2>CLEAR CALL TO ACTION</h2>
+        <h2>Clear Call to Action</h2>
         <p>
           You&apos;ve heard me say it before, and I will keep repeating it over
           and over again. Don&apos;t assume your client is stupid, but assume
@@ -158,7 +158,7 @@ function SmallBusinessAboutPageContent({ onContactNavigate, onNavigate }) {
       </section>
 
       <section className="blog-conclusion">
-        <h2>Ready to connect with your ideal clients?</h2>
+        <h2>Ready to Connect With Your Ideal Clients?</h2>
         <p>
           Let&apos;s create a website that tells your story and helps your
           business build trust.

@@ -16,7 +16,7 @@ function WebsiteRedesignContent({ onContactNavigate }) {
       </p>
 
       <section>
-        <h2>1. Your website no longer reflects your brand</h2>
+        <h2>1. Your Website No Longer Reflects Your Brand</h2>
         <blockquote>
           “I want to start charging my clients more.” “I haven’t updated my
           site in years. What do I do?” “My website doesn’t reflect the
@@ -36,7 +36,7 @@ function WebsiteRedesignContent({ onContactNavigate }) {
       </section>
 
       <section>
-        <h2>2. Your website isn’t mobile-friendly</h2>
+        <h2>2. Your Website Isn’t Mobile-Friendly</h2>
         <p>
           Approximately 60% of global web traffic comes from mobile devices
           (<a href="https://gs.statcounter.com/platform-market-share/" target="_blank" rel="noreferrer">Statcounter</a>).
@@ -54,7 +54,7 @@ function WebsiteRedesignContent({ onContactNavigate }) {
       </section>
 
       <section>
-        <h2>3. Your website takes too long to load</h2>
+        <h2>3. Your Website Takes Too Long to Load</h2>
         <p>
           This is a big one. When testing your website on your own computer,
           your browser caches certain website resources. So when you reload
@@ -74,7 +74,7 @@ function WebsiteRedesignContent({ onContactNavigate }) {
       </section>
 
       <section>
-        <h2>4. You’re struggling to show up on Google</h2>
+        <h2>4. You’re Struggling to Show Up on Google</h2>
         <p>
           SEO stands for search engine optimization. It involves following
           best practices to improve your website’s visibility on search
@@ -94,7 +94,7 @@ function WebsiteRedesignContent({ onContactNavigate }) {
       </section>
 
       <section>
-        <h2>5. Your website isn’t turning visitors into customers</h2>
+        <h2>5. Your Website Isn’t Turning Visitors Into Customers</h2>
         <p>
           Think of how you navigate a website. According to research from
           the <a href="https://www.nngroup.com/articles/how-long-do-users-stay-on-web-pages/" target="_blank" rel="noreferrer">Nielsen Norman Group</a>,
@@ -113,7 +113,7 @@ function WebsiteRedesignContent({ onContactNavigate }) {
       </section>
 
       <section>
-        <h2>6. Updating your website feels like a chore</h2>
+        <h2>6. Updating Your Website Feels Like a Chore</h2>
         <p>
           To be honest, it can be. Best practices and trends are always
           changing. Your website may have been great when you first got
@@ -134,7 +134,7 @@ function WebsiteRedesignContent({ onContactNavigate }) {
       </section>
 
       <section>
-        <h2>7. Your website isn’t ready for your 2027 business goals</h2>
+        <h2>7. Your Website Isn’t Ready for Your 2027 Business Goals</h2>
         <p>
           More clients can mean more work, so it is time to automate. You
           may need better integrations, automation, and booking
@@ -152,7 +152,7 @@ function WebsiteRedesignContent({ onContactNavigate }) {
       </section>
 
       <section className="blog-conclusion">
-        <h2>So, what now?</h2>
+        <h2>So, What Now?</h2>
         <p>Start 2027 with a website that works for you.</p>
         <p>
           Not every small business needs a complete website redesign.
