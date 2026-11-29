@@ -45,6 +45,16 @@ const smallBusinessHomepageKeywords = [
   'website calls to action',
   'website testimonials',
 ];
+const smallBusinessAboutPageDescription =
+  'Learn what makes a good About page for a small business. Discover how to tell your story, build trust, connect with ideal clients, and generate more inquiries.';
+const smallBusinessAboutPageKeywords = [
+  'Small business About page',
+  'About Us page',
+  'small business website design',
+  'website content',
+  'ideal clients',
+  'brand storytelling',
+];
 const yearEndWebsiteAuditDescription =
   'Get your small business website ready for 2027 with this year-end website audit checklist covering SEO, accessibility, content, analytics, and more.';
 const yearEndWebsiteAuditTags = [
@@ -60,6 +70,7 @@ export const pageRoutes = {
   home: '/',
   pricing: '/pricing/',
   blog: '/blog/',
+  'blog-post-small-business-about-page': '/blog/small-business-about-page/',
   'blog-post-small-business-homepage': '/blog/small-business-homepage-attract-more-clients/',
   'blog-post-website-redesign': '/blog/small-business-website-redesign/',
   'blog-post-website-updates-2027': '/blog/small-business-website-updates-2027/',
@@ -87,6 +98,40 @@ export const pageMeta = {
     description:
       'Practical articles on web design, website performance, SEO and building an online presence that supports small business growth.',
     socialImage: blogSocialImage,
+  },
+  'blog-post-small-business-about-page': {
+    title: 'What Makes a Good About Page for a Small Business?',
+    description: smallBusinessAboutPageDescription,
+    socialImage: {
+      url: `${SITE_URL}/assets/photos/small-business-about-page.jpg`,
+      width: 1152,
+      height: 768,
+      alt: 'A small business owner using her phone at a plant shop',
+    },
+    category: 'Website Design & Tips',
+    tags: smallBusinessAboutPageKeywords,
+    focusKeyword: smallBusinessAboutPageKeywords[0],
+    articleSchema: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'What Makes a Good About Page for a Small Business?',
+      description: smallBusinessAboutPageDescription,
+      articleSection: 'Website Design & Tips',
+      keywords: smallBusinessAboutPageKeywords,
+      datePublished: '2026-11-28',
+      dateModified: '2026-11-28',
+      author: {
+        '@type': 'Person',
+        name: 'Fey Jensen',
+        url: `${SITE_URL}/`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Fey Jensen Web Dev',
+        url: `${SITE_URL}/`,
+      },
+      mainEntityOfPage: `${SITE_URL}/blog/small-business-about-page/`,
+    },
   },
   'blog-post-small-business-homepage': {
     title: '5 Things Every Small Business Homepage Needs to Attract More Clients',

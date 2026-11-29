@@ -676,6 +676,10 @@ button {
   content: '';
 }
 
+.blog-article-header[style*="small-business-about-page.jpg"]::before {
+  background-position: center, center 35%;
+}
+
 .blog-article-meta {
   justify-content: center;
   color: var(--ink);
@@ -2864,7 +2868,6 @@ button {
   font-size: clamp(1.8rem, 3.2vw, 2.8rem);
   line-height: 1.15;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .home-page .pricing-teaser p {

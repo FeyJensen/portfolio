@@ -22,6 +22,11 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.match(home, /Helpful Ideas for Your Website/);
     assert.match(home, /Explore all articles/);
     assert.ok(
+      home.indexOf('What Makes a Good About Page for a Small Business?') <
+        home.indexOf('The Ultimate Year-End Website Audit Checklist'),
+    );
+    assert.match(home, /href="\/blog\/small-business-about-page\/"/);
+    assert.ok(
       home.indexOf('The Ultimate Year-End Website Audit Checklist') <
         home.indexOf('5 Things Every Small Business Homepage Needs to Attract More Clients'),
     );
@@ -39,10 +44,12 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.equal(pageMeta.pricing.title, 'Website Design Pricing for Small Businesses | Fey Jensen');
 
     const existingIndex = render('/blog/');
+    const aboutPageIndex = existingIndex.indexOf('What Makes a Good About Page for a Small Business?');
     const newestAuditIndex = existingIndex.indexOf('The Ultimate Year-End Website Audit Checklist');
     const homepageIndex = existingIndex.indexOf('5 Things Every Small Business Homepage Needs to Attract More Clients');
     const updatesIndex = existingIndex.indexOf('5 Website Updates Every Small Business Should Make Before 2027');
     const redesignIndex = existingIndex.indexOf('7 Signs Your Small Business Needs a Website Redesign Before 2027');
+    assert.ok(aboutPageIndex >= 0 && aboutPageIndex < newestAuditIndex);
     assert.ok(newestAuditIndex < homepageIndex);
     assert.ok(homepageIndex < updatesIndex);
     assert.ok(updatesIndex < redesignIndex);
@@ -59,6 +66,23 @@ test('registered blog posts appear in the index and render at their routes', asy
       }
       assert.ok(!relatedMarkup.includes(`href="${pageRoutes[post.page]}"`));
     }
+
+    assert.match(existingIndex, /href="\/blog\/small-business-about-page\/"/);
+    const aboutPagePost = render('/blog/small-business-about-page/');
+    assert.match(aboutPagePost, /What Makes a Good About Page for a Small Business\?/);
+    assert.match(aboutPagePost, /November 28, 2026/);
+    assert.match(aboutPagePost, /WHAT YOU HAVE TO OFFER/);
+    assert.match(aboutPagePost, /CLEAR CALL TO ACTION/);
+    assert.match(aboutPagePost, /href="\/blog\/small-business-homepage-attract-more-clients\/"/);
+    assert.match(aboutPagePost, /href="https:\/\/www\.nngroup\.com\/articles\/about-us-information-on-websites\/"/);
+    assert.match(aboutPagePost, /href="https:\/\/digital\.gov\/guides\/plain-language\/principles"/);
+    assert.match(aboutPagePost, /href="\/#contact">Get in touch<\/a>/);
+    assert.match(aboutPagePost, /<section class="blog-conclusion">[\s\S]*?href="\/#contact">Book a free website consultation<\/a>/);
+    assert.match(aboutPagePost, /small-business-about-page\.jpg/);
+    assert.equal(pageMeta['blog-post-small-business-about-page'].category, 'Website Design & Tips');
+    assert.equal(pageMeta['blog-post-small-business-about-page'].focusKeyword, 'Small business About page');
+    assert.match(pageMeta['blog-post-small-business-about-page'].socialImage.url, /small-business-about-page\.jpg$/);
+    assert.equal(pageMeta['blog-post-small-business-about-page'].articleSchema.mainEntityOfPage, 'https://www.feyjensen.com/blog/small-business-about-page/');
 
     assert.match(existingIndex, /href="\/blog\/small-business-homepage-attract-more-clients\/"/);
     const homepagePost = render('/blog/small-business-homepage-attract-more-clients/');

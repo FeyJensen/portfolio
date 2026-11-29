@@ -2,9 +2,11 @@ import { websiteRedesignPost } from './WebsiteRedesignPost';
 import { websiteUpdatesPost } from './WebsiteUpdatesPost';
 import { smallBusinessHomepagePost } from './SmallBusinessHomepagePost';
 import { yearEndWebsiteAuditPost } from './YearEndWebsiteAuditPost';
+import { smallBusinessAboutPagePost } from './SmallBusinessAboutPagePost';
 import { pageMeta } from '../routes';
 
 export const blogPosts = [
+  smallBusinessAboutPagePost,
   smallBusinessHomepagePost,
   websiteUpdatesPost,
   websiteRedesignPost,
