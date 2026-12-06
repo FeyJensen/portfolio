@@ -4,9 +4,11 @@ import { smallBusinessHomepagePost } from './SmallBusinessHomepagePost';
 import { yearEndWebsiteAuditPost } from './YearEndWebsiteAuditPost';
 import { smallBusinessAboutPagePost } from './SmallBusinessAboutPagePost';
 import { websiteNotShowingOnGooglePost } from './WebsiteNotShowingOnGooglePost';
+import { submitWebsiteToGooglePost } from './SubmitWebsiteToGooglePost';
 import { pageMeta } from '../routes';
 
 export const blogPosts = [
+  submitWebsiteToGooglePost,
   websiteNotShowingOnGooglePost,
   smallBusinessAboutPagePost,
   smallBusinessHomepagePost,

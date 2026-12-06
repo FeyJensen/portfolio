@@ -75,11 +75,22 @@ const websiteNotShowingOnGoogleKeywords = [
   'how to get your website on Google',
   'website optimization',
 ];
+const submitWebsiteToGoogleDescription =
+  'Want your website to appear on Google? Learn how to set up Google Search Console, submit your sitemap, and request Google to index your pages.';
+const submitWebsiteToGoogleKeywords = [
+  'How to submit website to Google',
+  'Submit website to Google Search Console',
+  'How to get Google to index your website',
+  'Google indexing',
+  'Submit sitemap to Google',
+  'How to get your website on Google',
+];
 
 export const pageRoutes = {
   home: '/',
   pricing: '/pricing/',
   blog: '/blog/',
+  'blog-post-submit-website-to-google': '/blog/submit-website-to-google/',
   'blog-post-website-not-showing-on-google': '/blog/website-not-showing-up-on-google/',
   'blog-post-small-business-about-page': '/blog/small-business-about-page/',
   'blog-post-small-business-homepage': '/blog/small-business-homepage-attract-more-clients/',
@@ -109,6 +120,40 @@ export const pageMeta = {
     description:
       'Practical articles on web design, website performance, SEO and building an online presence that supports small business growth.',
     socialImage: blogSocialImage,
+  },
+  'blog-post-submit-website-to-google': {
+    title: "How to Submit Your Website to Google (Beginner's Guide)",
+    description: submitWebsiteToGoogleDescription,
+    socialImage: {
+      url: `${SITE_URL}/assets/photos/submit-website-to-google.jpg`,
+      width: 1600,
+      height: 1067,
+      alt: 'Two small business owners reviewing a website on a laptop in their cafe',
+    },
+    category: 'Website SEO',
+    tags: submitWebsiteToGoogleKeywords,
+    focusKeyword: submitWebsiteToGoogleKeywords[0],
+    articleSchema: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: "How to Submit Your Website to Google: A Beginner's Guide",
+      description: submitWebsiteToGoogleDescription,
+      articleSection: 'Website SEO',
+      keywords: submitWebsiteToGoogleKeywords,
+      datePublished: '2026-12-05',
+      dateModified: '2026-12-05',
+      author: {
+        '@type': 'Person',
+        name: 'Fey Jensen',
+        url: `${SITE_URL}/`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Fey Jensen Web Dev',
+        url: `${SITE_URL}/`,
+      },
+      mainEntityOfPage: `${SITE_URL}/blog/submit-website-to-google/`,
+    },
   },
   'blog-post-website-not-showing-on-google': {
     title: "Why Your Website Isn't Showing Up on Google (And How to Fix It)",

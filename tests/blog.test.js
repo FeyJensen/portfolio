@@ -23,17 +23,18 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.match(home, /Helpful Ideas for Your Website/);
     assert.match(home, /Explore all articles/);
     assert.ok(
+      home.indexOf('How to Submit Your Website to Google: A Beginner&#x27;s Guide') >= 0 &&
+        home.indexOf('How to Submit Your Website to Google: A Beginner&#x27;s Guide') <
+        home.indexOf('Why Your Website Isn&#x27;t Showing Up on Google'),
+    );
+    assert.ok(
       home.indexOf('Why Your Website Isn&#x27;t Showing Up on Google') >= 0 &&
         home.indexOf('Why Your Website Isn&#x27;t Showing Up on Google') <
         home.indexOf('What Makes a Good About Page for a Small Business?'),
     );
+    assert.match(home, /href="\/blog\/submit-website-to-google\/"/);
     assert.match(home, /href="\/blog\/website-not-showing-up-on-google\/"/);
-    assert.ok(
-      home.indexOf('What Makes a Good About Page for a Small Business?') <
-        home.indexOf('The Ultimate Year-End Website Audit Checklist'),
-    );
     assert.match(home, /href="\/blog\/small-business-about-page\/"/);
-    assert.match(home, /href="\/blog\/year-end-website-audit-checklist\/"/);
 
     const pricingPage = render('/pricing/');
     assert.match(pricingPage, /Website design that fits your next step/);
@@ -47,6 +48,7 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.equal(pageMeta.pricing.title, 'Website Design Pricing for Small Businesses | Fey Jensen');
 
     const existingIndex = render('/blog/');
+    assert.match(existingIndex, /href="\/blog\/submit-website-to-google\/"/);
     const googleIndex = existingIndex.indexOf('Why Your Website Isn&#x27;t Showing Up on Google');
     const aboutPageIndex = existingIndex.indexOf('What Makes a Good About Page for a Small Business?');
     const newestAuditIndex = existingIndex.indexOf('The Ultimate Year-End Website Audit Checklist');
@@ -54,6 +56,21 @@ test('registered blog posts appear in the index and render at their routes', asy
     const updatesIndex = existingIndex.indexOf('5 Website Updates Every Small Business Should Make Before 2027');
     const redesignIndex = existingIndex.indexOf('7 Signs Your Small Business Needs a Website Redesign Before 2027');
     assert.ok(googleIndex >= 0 && googleIndex < aboutPageIndex);
+    const submitWebsitePost = render('/blog/submit-website-to-google/');
+    assert.match(submitWebsitePost, /How to Submit Your Website to Google: A Beginner&#x27;s Guide/);
+    assert.match(submitWebsitePost, /Set Up Google Search Console/);
+    assert.match(submitWebsitePost, /Submit Your Sitemap to Google/);
+    assert.match(submitWebsitePost, /Request Google to Index Your Pages/);
+    assert.match(submitWebsitePost, /href="\/blog\/website-not-showing-up-on-google\/"/);
+    assert.match(submitWebsitePost, /submit-website-to-google\.jpg/);
+    assert.match(submitWebsitePost, /href="\/#contact">Let&#x27;s talk about your website<\/a>/);
+    assert.equal(pageMeta['blog-post-submit-website-to-google'].title, "How to Submit Your Website to Google (Beginner's Guide)");
+    assert.equal(pageMeta['blog-post-submit-website-to-google'].focusKeyword, 'How to submit website to Google');
+    assert.match(pageMeta['blog-post-submit-website-to-google'].socialImage.url, /submit-website-to-google\.jpg$/);
+    assert.equal(
+      pageMeta['blog-post-submit-website-to-google'].articleSchema.mainEntityOfPage,
+      'https://www.feyjensen.com/blog/submit-website-to-google/',
+    );
     assert.ok(aboutPageIndex >= 0 && aboutPageIndex < newestAuditIndex);
     assert.ok(newestAuditIndex < homepageIndex);
     assert.ok(homepageIndex < updatesIndex);
