@@ -61,6 +61,7 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.match(submitWebsitePost, /Set Up Google Search Console/);
     assert.match(submitWebsitePost, /Submit Your Sitemap to Google/);
     assert.match(submitWebsitePost, /Request Google to Index Your Pages/);
+    assert.match(submitWebsitePost, /google-search-console-intro\.webp/);
     assert.match(submitWebsitePost, /href="\/blog\/website-not-showing-up-on-google\/"/);
     assert.match(submitWebsitePost, /submit-website-to-google\.jpg/);
     assert.match(submitWebsitePost, /href="\/#contact">Let&#x27;s talk about your website<\/a>/);

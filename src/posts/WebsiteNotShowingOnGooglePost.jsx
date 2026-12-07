@@ -57,7 +57,7 @@ function WebsiteNotShowingOnGoogleContent({ onContactNavigate, onNavigate }) {
         <p>
           Keep in mind that requesting indexing doesn&apos;t guarantee that your
           page will appear in search results immediately. Google still needs to
-          crawl and evaluate the page.
+          crawl and evaluate the page. Read our article on how indexing works for more details <a href="/submit-website-to-google">here</a>.
         </p>
         <p>
           Learn more about{' '}

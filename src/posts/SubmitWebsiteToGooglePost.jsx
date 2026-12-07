@@ -61,6 +61,14 @@ function SubmitWebsiteToGoogleContent({ onContactNavigate, onNavigate }) {
         </p>
 
         <h3>1. Set Up Google Search Console</h3>
+                <img
+          className="blog-article-image"
+          src="/assets/photos/google-search-console-intro.webp"
+          alt="Google Search Console introduction page with a performance gauge illustration"
+          width="1440"
+          height="583"
+          loading="lazy"
+        />
         <p>
           Visit{' '}
           <a href="https://search.google.com/search-console/about" target="_blank" rel="noreferrer">
@@ -75,6 +83,14 @@ function SubmitWebsiteToGoogleContent({ onContactNavigate, onNavigate }) {
         </p>
 
         <h3>2. Verify Website Ownership</h3>
+        <img
+          className="blog-article-image"
+          src="/assets/photos/google-search-console-ownership.webp"
+          alt="Google Search Console ownership verification screen showing the HTML file upload method"
+          width="1272"
+          height="946"
+          loading="lazy"
+        />
         <p>
           Google needs to verify that you own or manage the website. Depending
           on the property type, you may be able to verify ownership using a DNS
@@ -99,6 +115,14 @@ function SubmitWebsiteToGoogleContent({ onContactNavigate, onNavigate }) {
         </p>
 
         <h3>4. Submit Your Sitemap to Google</h3>
+                        <img
+          className="blog-article-image"
+          src="/assets/photos/google-search-console-sitemap.webp"
+          alt="Google Search Console Sitemaps page showing the add a new sitemap form"
+          width="1440"
+          height="561"
+          loading="lazy"
+        />
         <p>Once your website is verified and you&apos;ve located your sitemap:</p>
         <ol>
           <li>Open Google Search Console.</li>
