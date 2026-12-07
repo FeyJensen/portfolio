@@ -147,12 +147,10 @@ export default function HomePage({ onNavigate }) {
         <section className="hero">
           <div className="hero-card">
             <div className="hero-copy">
-              <span className="eyebrow">Design-led. Built to perform.</span>
-              <h1>Thoughtful web design and development for small businesses.</h1>
+              <span className="eyebrow">Portland, Oregon</span>
+              <h1>Software Engineer and Website Developer for small businesses.</h1>
               <p>
-                I combine expressive design with dependable development to build
-                websites that feel unmistakably yours and make the next step easy
-                for your customers.
+                Helping small businesses in the Pacific Northwest build a website that turns visitors into loyal customers.
               </p>
 
               <div className="cta-row">

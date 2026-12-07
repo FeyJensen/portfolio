@@ -9,6 +9,7 @@ import ShopDemoPage from './pages/ShopDemoPage';
 import AuthDemoPage from './pages/AuthDemoPage';
 import ClientWorkPage from './pages/ClientWorkPage';
 import PricingPage from './pages/PricingPage';
+import PinterestPhotoDownloaderPage from './pages/PinterestPhotoDownloaderPage';
 import { BlogPage, BlogPostPage } from './pages/BlogPage';
 import { blogPosts } from './posts';
 import SiteFooter from './components/SiteFooter';
@@ -42,12 +43,12 @@ function NavDropdown({ onNavigate, currentPage }) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const projectItems = [
+  const engineeringItems = [
     { label: 'Resume', value: 'resume' },
     { label: 'Shop Demo', value: 'shop' },
     { label: 'Video Game Demo', value: 'videogamedemo' },
     { label: 'Auth Demo', value: 'auth-demo' },
-    { label: 'Client Work', value: 'client-work' },
+    { label: 'Pinterest Photo Downloader', value: 'pinterest-photo-downloader' },
   ];
 
   return (
@@ -58,12 +59,12 @@ function NavDropdown({ onNavigate, currentPage }) {
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
       >
-        Projects <span aria-hidden="true">▾</span>
+        Software Engineering <span aria-hidden="true">▾</span>
       </button>
 
       {isOpen && (
-        <div className="nav-dropdown-menu" role="menu" aria-label="Project navigation">
-          {projectItems.map((item) => (
+        <div className="nav-dropdown-menu">
+          {engineeringItems.map((item) => (
             <a
               key={item.value}
               href={pageRoutes[item.value]}
@@ -287,7 +288,6 @@ export default function App({ initialPath = '/' }) {
         >
           {currentPage === 'home' ? (
             <>
-              <a href="#services">Services</a>
               <a href="#about">About</a>
               <a href="#contact">Contact</a>
             </>
@@ -311,6 +311,13 @@ export default function App({ initialPath = '/' }) {
           >
             Blog
           </a>
+          <a
+            href={pageRoutes['client-work']}
+            className={`nav-button ${currentPage === 'client-work' ? 'is-selected' : ''}`}
+            onClick={(event) => handleNavigate(event, 'client-work')}
+          >
+            Website Design
+          </a>
           <NavDropdown onNavigate={handleNavigate} currentPage={currentPage} />
         </nav>
       </header>
@@ -329,12 +336,14 @@ export default function App({ initialPath = '/' }) {
         <SkyeDogPage />
       ) : currentPage === 'auth-demo' ? (
         <AuthDemoPage />
+      ) : currentPage === 'pinterest-photo-downloader' ? (
+        <PinterestPhotoDownloaderPage />
       ) : currentPage === 'client-work' ? (
         <ClientWorkPage />
       ) : (
         <HomePage onNavigate={handleNavigate} />
       )}
-      {(currentPage === 'home' || currentPage === 'pricing' || currentPage === 'blog' || currentPost) && <SiteFooter />}
+      {(currentPage === 'home' || currentPage === 'pricing' || currentPage === 'blog' || currentPage === 'pinterest-photo-downloader' || currentPost) && <SiteFooter />}
       <button
         type="button"
         className={`scroll-to-top ${showScrollTop ? 'is-visible' : ''}`}

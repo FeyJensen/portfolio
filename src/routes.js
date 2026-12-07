@@ -101,6 +101,7 @@ export const pageRoutes = {
   shop: '/projects/shop-demo',
   videogamedemo: '/projects/videogamedemo',
   'auth-demo': '/projects/auth-demo',
+  'pinterest-photo-downloader': '/projects/pinterest-photo-downloader',
   'client-work': '/client-work',
 };
 
@@ -388,6 +389,11 @@ export const pageMeta = {
     title: 'Auth Demo: Sign Up and Log In | Fey Jensen',
     description:
       'A working authentication demo: create an account, log in and unlock a photo of Skye the dog.',
+  },
+  'pinterest-photo-downloader': {
+    title: 'Pinterest Photo Downloader | Fey Jensen',
+    description:
+      'Explore a macOS app that saves photos from public Pinterest boards to a folder on your computer.',
   },
 };
 

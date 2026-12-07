@@ -1845,6 +1845,95 @@ button {
   object-fit: cover;
 }
 
+.pinterest-project-intro {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.pinterest-project-visual {
+  display: grid;
+  place-items: center;
+  width: 85%;
+  margin: 0 auto;
+  padding: clamp(18px, 3.5vw, 48px) 0;
+  background: var(--blush);
+}
+
+.pinterest-project-visual img {
+  display: block;
+  width: 82.35%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 22px;
+}
+
+.pinterest-project-page .primary-btn {
+  min-width: 220px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--blackcurrant);
+  color: var(--paper);
+  box-shadow: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pinterest-project-page .primary-btn span {
+  margin-left: 18px;
+}
+
+.pinterest-project-details,
+.pinterest-project-technical {
+  width: 100vw;
+  margin: 48px 0 48px calc(50% - 50vw);
+  padding: 24px max(24px, calc((100vw - 720px) / 2));
+  line-height: 1.75;
+}
+
+.pinterest-project-details {
+  margin-bottom: 0;
+  padding: 0 max(24px, calc((100vw - 1200px) / 2)) 0 0;
+  background: var(--lilac);
+}
+
+.pinterest-project-details .primary-btn {
+  background: var(--blush);
+  color: var(--plum);
+}
+
+.pinterest-project-details-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.pinterest-project-details-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pinterest-project-details-inner > div {
+  align-self: center;
+  padding-block: 48px;
+}
+
+.pinterest-project-technical {
+  margin-top: 0;
+  background: var(--blush);
+}
+
+.pinterest-project-technical .primary-btn {
+  background: var(--olive);
+  color: var(--white);
+}
+
 .skye-dog-controls {
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
@@ -2277,8 +2366,26 @@ button {
 
 @media (max-width: 900px) {
   .shop-demo-grid,
-  .skye-dog-shell {
+  .skye-dog-shell,
+  .pinterest-project-intro,
+  .pinterest-project-details-inner {
     grid-template-columns: 1fr;
+  }
+
+  .pinterest-project-details {
+    padding-right: 0;
+  }
+
+  .pinterest-project-details-inner {
+    gap: 0;
+  }
+
+  .pinterest-project-details-inner img {
+    height: auto;
+  }
+
+  .pinterest-project-details-inner > div {
+    padding-inline: 24px;
   }
 
   .shop-demo-stats {
@@ -3679,6 +3786,76 @@ button {
 
 .nav-toggle span {
   background: var(--blackcurrant);
+}
+
+@media (min-width: 641px) and (max-width: 800px) {
+  .page-shell:has(.hero) .topbar,
+  .page-shell:not(:has(.hero)) .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .topbar .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .topbar .nav-toggle span {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .topbar .nav-toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .topbar .nav-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .topbar .nav-toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .topbar .nav {
+    display: none;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    padding: 8px 0 10px;
+  }
+
+  .topbar .nav.is-open {
+    display: flex;
+  }
+
+  .topbar .nav > a,
+  .topbar .nav > .nav-dropdown > .nav-dropdown-toggle {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 10px 4px;
+    text-align: left;
+  }
+
+  .topbar .nav-dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 2px;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 640px) {

@@ -18,6 +18,8 @@ test('registered blog posts appear in the index and render at their routes', asy
     assert.match(home, /Thoughtful web design and development for small businesses\./);
     assert.match(home, /Websites Starting at \$350\./);
     assert.match(home, /href="\/pricing\/"/);
+    assert.match(home, /href="\/client-work"[^>]*>Website Design<\/a>/);
+    assert.match(home, /Software Engineering <span aria-hidden="true">▾<\/span>/);
     assert.match(home, /href="https:\/\/www\.linkedin\.com\/in\/fey-jensen-7bb826120\/"/);
     assert.match(home, /href="https:\/\/www\.instagram\.com\/feyviolin"/);
     assert.match(home, /Helpful Ideas for Your Website/);
